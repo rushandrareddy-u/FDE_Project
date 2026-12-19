@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Netflix Content Explorer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <span class="logo">NETFLIX <em>Content Explorer</em></span>
+      <nav>
+        <a href="#overview">Overview</a>
+        <a href="#charts">Charts</a>
+        <a href="#insights">SQL insights</a>
+        <a href="#browse">Browse</a>
+        <a href="#cleaning">Data cleaning</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" id="overview">
+      <h1>What is on Netflix?</h1>
+      <p>An analysis of the Netflix Movies and TV Shows dataset: cleaned with pandas,
+         stored in SQLite, queried with SQL and served through a Flask backend.</p>
+      <div class="kpis" id="kpis"></div>
+    </section>
+
+    <section id="charts">
+      <h2>Visualisations</h2>
+      <div class="chart-grid">
+        {% for c in charts %}
+        <figure class="card">
+          <img src="{{ url_for('static', filename='charts/' + c.file) }}" alt="{{ c.title }}" loading="lazy">
+          <figcaption><strong>{{ c.title }}</strong><span>{{ c.caption }}</span></figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section id="insights">
+      <h2>SQL insights</h2>
+      <p class="muted">Each tab runs a query from <code>sql/queries.sql</code> on the live database.</p>
+      <div class="tabs" id="tabs"></div>
+      <div class="card" id="query-panel">
+        <h3 id="q-title"></h3>
+        <p class="muted" id="q-question"></p>
+        <div class="table-scroll"><table id="q-table"></table></div>
+        <details><summary>Show SQL</summary><pre id="q-sql"></pre></details>
+      </div>
+    </section>
+
+    <section id="browse">
+      <h2>Browse the catalogue</h2>
+      <form class="filters" id="filters">
+        <input type="search" id="f-q" placeholder="Search title, director or cast">
+        <select id="f-type"><option value="">All types</option><option>Movie</option><option>TV Show</option></select>
+        <select id="f-genre"><option value="">All genres</option></select>
+        <select id="f-country"><option value="">All countries</option></select>
+        <button type="submit">Search</button>
+      </form>
+      <div class="card">
+        <div class="table-scroll"><table id="t-table"></table></div>
+        <div class="pager">
+          <button id="prev">Previous</button>
+          <span id="page-info"></span>
+          <button id="next">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="cleaning">
+      <h2>Data cleaning summary</h2>
+      <div class="card"><div class="clean-grid" id="clean"></div></div>
+    </section>
+  </main>
+
+  <footer class="wrap muted">Source: Kaggle "Netflix Movies and TV Shows". Data runs to early 2021.</footer>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
